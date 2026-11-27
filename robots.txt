@@ -1,8 +1,67 @@
+# 여덟글자 (yeodeol.kr) — 검색엔진·AI 검색 모두 환영합니다.
+# 관리자·API·공유 뷰어만 빼고 전부 수집해도 됩니다.
+
 User-agent: *
 Allow: /
 Disallow: /share
 Disallow: /admin
 Disallow: /api/
 Disallow: /cdn-cgi/
+
+# 국내 검색 (네이버 Yeti · 다음 Daumoa)
+User-agent: Yeti
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: Daumoa
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+# AI 검색·답변 엔진 — 출처로 인용될 수 있도록 열어 둡니다
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /share
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://yeodeol.kr/sitemap.xml

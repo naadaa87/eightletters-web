@@ -72,7 +72,11 @@ export const DEFAULT_SETTINGS = {
   'cs.reply_days': '2',
   'legal.effective': '2026-11-17',
   'site.inquiry_open': '1', 'site.notify_open': '1',
+  'seo.google': '', 'seo.bing': '', 'seo.daum': '',
 };
+
+/* IndexNow 키 — 루트의 <키>.txt 파일과 같아야 해요. 공개돼도 되는 값이에요(검색엔진이 파일로 확인). */
+export const INDEXNOW_KEY = '6840f5c8e688bfde6311d5301e23cda7';
 
 /* 모듈 수명 동안 한 번만 확인합니다 */
 let ready = null;

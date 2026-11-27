@@ -5,7 +5,7 @@
 
 - 서비스: https://yeodeol.kr  (구주소 eightletters-web.pages.dev 는 301로 넘어옴)
 - 관리자: https://yeodeol.kr/admin
-- 화면 105개 · 정적 파일 + Cloudflare Pages Functions(/api) + D1(yeodeol-db)
+- 화면 167개(읽을거리 146편 포함) · 정적 파일 + Cloudflare Pages Functions(/api) + D1(yeodeol-db)
 - 생년월일·감정 기록·일기는 방문자 기기에만 저장. 서버에는 익명 방문 숫자와, 방문자가 직접 보낸 문의·출시 알림 신청만 남음
 
 ---
@@ -22,6 +22,33 @@
 | 검색 | 네이버 소유확인 메타(홈), `rss.xml`(일주·절기 84편), sitemap 103 URL + lastmod, robots에서 /admin·/api 차단 |
 | 신년 시즌 | 시간 화면에서 10월 15일~입춘 전에는 ‘다가오는 해’ 지도를 미리 펼쳐 볼 수 있음 |
 | 고친 것 | 푸터 ‘전체 백업’ 버튼 연결 끊김, 신년 묶음 구성·합계 불일치(29,500원), 홈에서 안 쓰는 이미지 4장 선로딩, 정적 파일까지 함수를 거치던 것(_routes.json), 서버 코드·도구 파일이 주소로 열리던 것 |
+
+## 0-1. 검색 노출 강화 (2026-11-28)
+
+| 구분 | 내용 |
+|---|---|
+| 새 읽을거리 62쪽 | `/2027` 정미년 신년운세 + 띠별 12 · `/ilgan` 일간 10 · `/sipseong` 십성 10 · `/ohaeng` 오행 5 · `/tti` 띠 12(출생연도·만 나이·띠 궁합) · `/guide` 기초 가이드 7(사주팔자·만세력·대운·궁합·태어난 시간·입춘과 띠·삼재) |
+| 글 구조 | 페이지마다 맨 위 ‘한 줄 답’ 상자 → 본문 → 자주 묻는 것 → 함께 읽기. 위치 표시(빵부스러기) 노출. AI 검색이 답을 그대로 인용하기 좋은 모양 |
+| 구조화 데이터 | 모든 읽을거리와 핵심 화면 14곳에 JSON-LD(@graph): Organization · BreadcrumbList · Article · FAQPage · WebApplication · CollectionPage/ItemList, 사전은 DefinedTermSet |
+| 핵심 화면 | 사주·궁합·시간·만세력·타로·주역·유형·사전·일주·절기 등 제목과 설명을 검색어 중심으로 다시 씀. 화면 아래 ‘자주 묻는 것’ 정적 문단 추가. 타로 22장·주역 64괘·유형 40·사전 목록은 HTML에 미리 채워 둠(자바스크립트 없이도 읽힘) |
+| 내부 링크 | 홈 ‘더 읽을거리’를 12개 허브 링크로, 일주 60편 ↔ 일간 10편 ↔ 십성·오행·띠 서로 연결 |
+| AI 검색 | `llms.txt`(사이트 안내서), robots.txt 에서 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 등 명시 허용 |
+| 색인 알림 | IndexNow 키 파일(루트의 32자리 `.txt`) + 관리자 > 사업자·사이트 설정 > ‘지금 알리기’ 버튼(빙·네이버·얀덱스에 사이트맵 전체 전송) |
+| 소유확인 | 관리자 > 사업자·사이트 설정 > ‘검색엔진 소유확인’에 구글·빙 코드, 다음 웹마스터도구 한 줄을 넣으면 홈 `<head>`와 robots.txt 에 자동으로 붙음 |
+| 사이트맵·RSS | sitemap 165 URL(lastmod), RSS 146편(전문 요약) |
+
+**새 글을 더하거나 문안을 고친 뒤 순서** — 순서가 바뀌면 사이트맵·RSS가 빠집니다.
+
+```bash
+cd tools
+node --import ./assets-hook.mjs gen.mjs       # 일주 60 · 절기 24 · sitemap · rss 기본
+node --import ./assets-hook.mjs seo.mjs       # 읽을거리 62쪽 + sitemap·rss 합치기 + llms.txt
+node --import ./assets-hook.mjs core-seo.mjs  # 핵심 화면 제목·설명·FAQ·JSON-LD·목록 채우기
+cd .. && node tools/stamp.mjs                 # 버전 꼬리표
+```
+
+읽을거리 문안은 `tools/seo-data.mjs`, 핵심 화면 문안은 `tools/core-seo.mjs` 에 있어요. 세 생성기 모두 여러 번 돌려도 결과가 같습니다(표시 주석 `<!-- seo:... -->` 사이만 바꿈).
+`/2027` 묶음은 시즌 글이라, 2027년 가을에 `seo-data.mjs`의 `Y2027`·`TTI_2027`을 2028 무신년으로 바꿔 한 번 더 돌리면 됩니다.
 
 ## 1. 배포하는 법 (GitHub → Cloudflare Pages)
 
@@ -129,7 +156,7 @@ node tools/stamp.mjs        # 모든 /assets/js·css 주소에 ?v=새버전
 
 ---
 
-## 2. 무엇이 들어 있나 — 화면 105개
+## 2. 무엇이 들어 있나 — 화면 167개
 
 | 구역 | 화면 |
 |---|---|
@@ -137,11 +164,11 @@ node tools/stamp.mjs        # 모든 /assets/js·css 주소에 ?v=새버전
 | 상품 | `/gunghap` 궁합 · `/time` 시간 · `/report` 리포트 진열대 · `/charm` 부적과 배치 |
 | 도구 | `/calendar` 만세력 |
 | 읽을거리 | `/tarot` 타로 · `/juyeok` 주역 64괘 · `/type` 40유형 · `/dict` 지식 사전 45항목 |
-| 정적 유입 | `/ilju` + 일주 60페이지 · `/jeolgi` + 절기 24페이지 |
+| 정적 유입 | `/ilju` + 일주 60페이지 · `/jeolgi` + 절기 24페이지 · `/2027` + 띠별 12 · `/ilgan` 10 · `/sipseong` 10 · `/ohaeng` 5 · `/tti` 12 · `/guide` 7 |
 | 안내 | `/about` 소개·FAQ · `/notice` 공지 · `/contact` 문의 · `/terms` 약관 · `/privacy` 방침 |
 | 시스템 | `/share` 공유 뷰어(noindex) · `404.html` · `/admin` 관리자(noindex) |
 
-인프라: `robots.txt` · `sitemap.xml`(98 URL) · `manifest.json`(PWA) · `_headers`(캐시·보안) ·
+인프라: `robots.txt` · `sitemap.xml`(165 URL) · `rss.xml` · `llms.txt` · IndexNow 키 파일 · `manifest.json`(PWA) · `_headers`(캐시·보안) ·
 파비콘/아이콘 5종 · OG 이미지 9종.
 
 ## 3. 종합진단 68건 반영 현황
@@ -162,9 +189,10 @@ node tools/stamp.mjs        # 모든 /assets/js·css 주소에 ?v=새버전
 /                  화면 21 + 404 + 인프라 파일(_headers · _routes.json · robots · sitemap · rss · manifest)
 /admin/            관리자 (index.html · admin.js · admin.css)
 /ilju/ /jeolgi/    일주 60 · 절기 24 (정적 생성)
+/2027/ /ilgan/ /sipseong/ /ohaeng/ /tti/ /guide/   읽을거리 62쪽 (tools/seo.mjs 생성)
 /assets/           css · js(saju 엔진, app 공통, content 문안) · img · icons
 /functions/        _middleware.js(301·비공개 파일 차단) · api/[[route]].js · _shared/(db·auth·http·public·admin)
-/tools/            gen.mjs(일주·절기·sitemap·rss) · docs.mjs(소개·공지·문의·약관·방침) · stamp.mjs(버전 꼬리표)
+/tools/            gen.mjs(일주·절기·sitemap·rss) · seo.mjs + seo-data.mjs(읽을거리·llms.txt) · core-seo.mjs(핵심 화면 검색 보강) · docs.mjs(소개·공지·문의·약관·방침) · stamp.mjs(버전 꼬리표)
 serve.py           정적 화면만 볼 때 (python3 serve.py → :8021). API까지 보려면 npx wrangler pages dev . --d1 DB=local
 test.mjs · t2.mjs  엔진 검증 (node test.mjs)
 ```
@@ -172,8 +200,8 @@ test.mjs · t2.mjs  엔진 검증 (node test.mjs)
 일주·절기 문안을 고치려면 `assets/js/content3.js` 수정 후:
 
 ```bash
-cd tools && node --import ./assets-hook.mjs gen.mjs && node docs.mjs && cd .. && node tools/stamp.mjs
-# 일주·절기 84페이지 + sitemap + rss + 문서 5화면 재생성 → 버전 꼬리표
+cd tools && node --import ./assets-hook.mjs gen.mjs && node --import ./assets-hook.mjs seo.mjs && node --import ./assets-hook.mjs core-seo.mjs && node docs.mjs && cd .. && node tools/stamp.mjs
+# 일주·절기 84 + 읽을거리 62 + 핵심 화면 보강 + sitemap·rss·llms.txt + 문서 5화면 → 버전 꼬리표
 ```
 
 ## 5. 계산 방식 (전부 공개)

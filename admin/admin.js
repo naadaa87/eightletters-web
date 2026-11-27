@@ -1,6 +1,6 @@
 /* 여덟글자 관리자 — 한 파일 앱 (빌드 없음, ES 모듈)
    일진 계산은 본 서비스 saju.js 를 그대로 가져다 씁니다. 계산이 두 군데 있으면 언젠가 값이 어긋나니까요. */
-import { todayInfo, STEMS, BRANCHES } from '/assets/js/saju.js?v=20261120a';
+import { todayInfo, STEMS, BRANCHES } from '/assets/js/saju.js?v=20261128a';
 
 /* ════════ 이름표 ════════ */
 const ROLE = { owner: '최고관리자', manager: '운영', viewer: '조회' };
@@ -36,7 +36,7 @@ const AUDIT = {
   'notice.delete': '공지 삭제', 'inquiry.update': '문의 처리', 'inquiry.delete': '문의 삭제', 'inquiry.reveal': '문의 이메일 열람',
   'waitlist.reveal': '알림 신청 이메일 열람', 'waitlist.export': '알림 신청 명단 내려받기', 'waitlist.notified': '알림 발송 처리',
   'waitlist.delete': '알림 신청 삭제', 'account.create': '계정 추가', 'account.update': '계정 수정', 'account.reset': '비밀번호 초기화',
-  'system.purge': '보유기간 지난 기록 파기', 'backup.download': '전체 백업 내려받기',
+  'system.purge': '보유기간 지난 기록 파기', 'seo.indexnow': '검색엔진에 새 글 알림', 'backup.download': '전체 백업 내려받기',
   'kpi.goals': 'KPI 목표 설정', 'members.export': '이메일 명단 내려받기',
 };
 
@@ -1090,9 +1090,18 @@ const SETTING_GROUPS = [
   { title: '약관·방침', note: '이용약관과 개인정보처리방침의 시행일이에요. 내용을 크게 바꿀 때는 7일 전에 공지하고 날짜를 바꾸세요.', fields: [
     ['legal.effective', '시행일', '2026-11-17'],
   ] },
+  { title: '검색엔진 소유확인', note: '구글 서치 콘솔·빙 웹마스터 도구에서 ‘HTML 태그’ 방식을 고르면 나오는 메타 태그의 content 값을 넣으세요. 태그를 통째로 붙여 넣어도 값만 골라 저장해요. 저장하면 5분 안에 홈 화면 &lt;head&gt;에 붙어요. 다음 웹마스터도구는 robots.txt 방식으로 받은 #DaumWebMasterTool 한 줄을 그대로 넣으면 돼요.', fields: [
+    ['seo.google', '구글 소유확인 코드', 'google-site-verification 의 content 값'], ['seo.bing', '빙 소유확인 코드', 'msvalidate.01 의 content 값'],
+    ['seo.daum', '다음 웹마스터도구 한 줄', '#DaumWebMasterTool:…', 'full'],
+  ] },
 ];
+const INX_STATUS = { 200: '받음', 202: '받음(확인 중)', 400: '형식 오류', 403: '키 확인 전', 422: '주소 오류', 429: '너무 잦음', 0: '연결 실패' };
 async function viewSettings(v) {
-  const { settings: s } = await api('settings');
+  const [{ settings: s }, inx] = await Promise.all([api('settings'), api('indexnow').catch(() => ({}))]);
+  const reg = (ok, label, desc, href, link, okText = '코드 반영') => `<div class="row"><span class="badge ${ok ? 'b-ok' : ''}" style="white-space:nowrap">${ok ? okText : '등록할 것'}</span><span>${label}<br><span class="small muted">${desc}</span></span>
+    <a style="margin-left:auto;white-space:nowrap" href="${href}" target="_blank" rel="noopener">${link} ↗</a></div>`;
+  const inxText = L => `${dt(L.at)} · ${num(L.count)}개 주소 · ${L.results.map(r => `${esc(r.endpoint.replace('api.', '').replace('searchadvisor.', ''))} ${INX_STATUS[r.status] || r.status}`).join(' / ')}`;
+  const lastInx = inx.last ? inxText(inx.last) : '아직 보낸 적 없어요';
   const editable = can('owner');
   crumb(editable ? '바꾼 값은 1~2분 안에 사이트에 반영돼요' : '최고관리자만 고칠 수 있어요');
   v.innerHTML = `<form id="sf" class="stack">
@@ -1104,15 +1113,31 @@ async function viewSettings(v) {
         <label class="check"><input type="checkbox" id="site.inquiry_open" ${s['site.inquiry_open'] !== '0' ? 'checked' : ''} ${editable ? '' : 'disabled'}> 문의 받기</label>
         <label class="check"><input type="checkbox" id="site.notify_open" ${s['site.notify_open'] !== '0' ? 'checked' : ''} ${editable ? '' : 'disabled'}> 출시 알림 신청 받기</label>
       </div><p class="hint small muted" style="margin:10px 0 0">끄면 해당 양식 대신 ‘잠시 쉬고 있어요’ 안내가 보여요. 휴가나 점검 때 쓰세요.</p></section>
-    <section class="card"><div class="ch"><h2>검색엔진 등록</h2></div>
+    <section class="card"><div class="ch"><h2>검색엔진 등록</h2><span class="sub">사이트맵 https://yeodeol.kr/sitemap.xml · RSS https://yeodeol.kr/rss.xml</span></div>
       <div class="rows">
-        <div class="row"><span class="badge b-ok">반영됨</span><span>네이버 서치어드바이저 소유확인 메타 태그 — 홈 화면 &lt;head&gt;</span>
-          <a style="margin-left:auto" href="https://searchadvisor.naver.com/console/board" target="_blank" rel="noopener">서치어드바이저 ↗</a></div>
-        <div class="row"><span class="badge">제출할 것</span><span>사이트맵 https://yeodeol.kr/sitemap.xml · RSS https://yeodeol.kr/rss.xml</span></div>
-        <div class="row"><span class="badge b-warn">1년마다</span><span>HTML 태그 방식 소유확인은 1년마다 다시 확인이 필요해요</span></div>
+        ${reg(true, '네이버 서치어드바이저', '소유확인 메타 태그 반영됨 · 요청 메뉴에서 사이트맵과 RSS를 제출하세요 · HTML 태그 방식은 1년마다 다시 확인', 'https://searchadvisor.naver.com/console/board', '서치어드바이저', '반영됨')}
+        ${reg(!!s['seo.google'], '구글 서치 콘솔', '도메인 속성을 고르면 Cloudflare 로그인만으로 확인할 수 있어요. URL 접두어 방식이면 위에 코드를 넣으세요', 'https://search.google.com/search-console', '서치 콘솔')}
+        ${reg(!!s['seo.bing'], '빙 웹마스터 도구', 'ChatGPT 검색은 빙 색인을 써요. 구글 서치 콘솔에서 사이트를 가져오면 소유확인이 바로 끝나요', 'https://www.bing.com/webmasters', '빙 웹마스터')}
+        ${reg(!!s['seo.daum'], '다음 웹마스터도구', 'robots.txt 방식 한 줄을 위에 넣으면 자동으로 붙어요', 'https://webmaster.daum.net', '다음 웹마스터')}
+      </div>
+      <hr class="sep">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px"><b style="font-size:13.5px">검색엔진에 새 글 알리기 (IndexNow)</b>
+          <div class="small muted" style="margin-top:4px;line-height:1.7">사이트맵의 주소 전체를 빙·네이버·얀덱스에 한 번에 알려요. 새 글을 올리거나 크게 고친 뒤 한 번 누르세요.<br>마지막으로 보낸 때 — <span id="inxLast">${lastInx}</span></div></div>
+        ${can('manager') ? '<button type="button" class="btn" id="inxGo">지금 알리기</button>' : ''}
       </div></section>
     ${editable ? '<div class="savebar"><span class="err" id="se"></span><button class="btn primary">설정 저장</button></div>' : ''}
   </form>`;
+  $('#inxGo')?.addEventListener('click', async e => {
+    const b = e.currentTarget; b.disabled = true;
+    try {
+      const r = await api('indexnow', { method: 'POST', body: {} });
+      const ok = r.results.filter(x => x.status === 200 || x.status === 202).length;
+      $('#inxLast').innerHTML = inxText(r);
+      toast(ok ? `${num(r.count)}개 주소를 알렸어요` : '검색엔진이 받지 않았어요. 잠시 뒤 다시 눌러 주세요', !ok);
+    } catch (err) { toast(err.message, true); }
+    finally { b.disabled = false; }
+  });
   if (!editable) return;
   $('#sf').onsubmit = async e => {
     e.preventDefault();

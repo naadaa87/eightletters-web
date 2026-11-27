@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기록 — 여덟글자</title>
-<meta name="description" content="감정 달력, 오늘 세 줄, 감정 배지, 월말 편지. 쌓인 것만 세고, 끊겨도 사라지지 않아요.">
+<title>감정 기록·세 줄 일기 — 일진과 함께 쓰는 하루 — 여덟글자</title>
+<meta name="description" content="한 번 눌러 남기는 감정 날씨와, 그날의 일진이 건네는 질문으로 쓰는 세 줄 일기. 한 달이 쌓이면 감정 달력과 월말 편지로 돌아와요. 기록은 내 기기에만 저장돼요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yeodeol.kr/record">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +14,7 @@
 <link rel="icon" href="/assets/icons/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="여덟글자 읽을거리" href="https://yeodeol.kr/rss.xml">
 <meta name="theme-color" content="#35714F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여덟글자">
@@ -22,7 +24,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261120a">
+<!-- seo:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 기록","url":"https://yeodeol.kr/record","description":"한 번 눌러 남기는 감정 날씨와, 그날의 일진이 건네는 질문으로 쓰는 세 줄 일기. 한 달이 쌓이면 감정 달력과 월말 편지로 돌아와요. 기록은 내 기기에만 저장돼요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"감정 기록·세 줄 일기","item":"https://yeodeol.kr/record"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"기록은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"지금 쓰는 기기에만 저장돼요. 서버로 보내지 않아요. 기기를 바꿀 때는 ‘내 기록 백업’ 파일로 옮기세요."}},{"@type":"Question","name":"세 줄 일기 질문은 어떻게 정해져요?","acceptedAnswer":{"@type":"Answer","text":"오늘의 일진이 내 일간에게 어떤 십성인지에 따라 열 가지 결의 질문 가운데 하나를 골라요."}}]}]}</script>
+<!-- /seo:ld -->
+<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -118,6 +123,18 @@
     <div class="letter" id="letterBox"></div>
   </section>
 
+<!-- seo:body -->
+  <section class="block seo-about" aria-labelledby="seoH-record">
+    <h2 id="seoH-record">감정 날씨와 세 줄 일기</h2>
+    <p>오늘 마음의 날씨를 한 번 눌러 남기면, 그날의 일진과 함께 기록돼요. 한 달이 지나면 어떤 기운의 날에 어떤 마음이었는지 감정 달력과 월말 편지로 돌아와요.</p>
+    <p>세 줄 일기의 질문은 날마다 바뀌어요. 그날의 일진이 내 일간과 맺는 관계(십성)에 따라, 편재의 날에는 스쳐 간 기회를, 상관의 날에는 삼킨 말을 물어요.</p>
+    <div class="faq">
+      <details><summary>기록은 어디에 저장되나요?</summary><p>지금 쓰는 기기에만 저장돼요. 서버로 보내지 않아요. 기기를 바꿀 때는 ‘내 기록 백업’ 파일로 옮기세요.</p></details>
+      <details><summary>세 줄 일기 질문은 어떻게 정해져요?</summary><p>오늘의 일진이 내 일간에게 어떤 십성인지에 따라 열 가지 결의 질문 가운데 하나를 골라요.</p></details>
+    </div>
+    <div class="rel-links" aria-label="함께 읽기"><a href="/">오늘의 운세</a><a href="/sipseong">십성 10</a><a href="/ilgan">일간 10</a></div>
+  </section>
+  <!-- /seo:body -->
 </main>
 
 <footer class="site-foot"></footer>
@@ -125,9 +142,9 @@
 
 <script type="module">
 import { boot, store, getMoods, getNotes, earnedBadges, monthStats, toast,
-         exportAll, importAll, WEATHER, dateKey, STEMS } from '/assets/js/app.js?v=20261120a';
-import { NOTE_PROMPT, NOTE_PROMPT_DEFAULT } from '/assets/js/content.js?v=20261120a';
-import { dayPillarIndex, fmt } from '/assets/js/saju.js?v=20261120a';
+         exportAll, importAll, WEATHER, dateKey, STEMS } from '/assets/js/app.js?v=20261128a';
+import { NOTE_PROMPT, NOTE_PROMPT_DEFAULT } from '/assets/js/content.js?v=20261128a';
+import { dayPillarIndex, fmt } from '/assets/js/saju.js?v=20261128a';
 
 const ctx = boot('record');
 const { t, mine } = ctx;

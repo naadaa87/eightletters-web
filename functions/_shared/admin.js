@@ -1,6 +1,6 @@
 /* 여덟글자 서버 — 관리자 API (/api/admin/*) */
 import { json, readBody, fail, clean, emailOk, maskEmail, sameOrigin, limit, sha256hex } from './http.js';
-import { getSettings, kstDay, kstMonth, nowIso, purge, DEFAULT_SETTINGS, SCHEMA_VERSION } from './db.js';
+import { getSettings, kstDay, kstMonth, nowIso, purge, DEFAULT_SETTINGS, SCHEMA_VERSION, INDEXNOW_KEY } from './db.js';
 import {
   ROLES, hashPassword, verifyPassword, passwordProblem, tempPassword, ipKey,
   createSession, currentAdmin, destroySession, sessionCookie, clearCookie, need, audit,
@@ -97,6 +97,8 @@ export async function handleAdmin(ctx, path, method) {
     case path === 'audit' && method === 'GET': need(me, 'manager'); return listAudit(ctx, me);
     case path === 'system' && method === 'GET': return system(ctx, me);
     case path === 'system/purge' && method === 'POST': return runPurge(ctx, me);
+    case path === 'indexnow' && method === 'GET': return indexNowState(ctx, me);
+    case path === 'indexnow' && method === 'POST': return indexNowSubmit(ctx, me);
     case path === 'backup' && method === 'GET': return backup(ctx, me);
   }
   fail(404, '없는 기능이에요.', 'NOT_FOUND');
@@ -655,6 +657,14 @@ async function saveSettings(ctx, me) {
     if (k === 'cs.email' && v && !emailOk(v)) fail(400, '고객센터 이메일 형식을 확인해 주세요.', 'EMAIL');
     if (k === 'biz.email' && v && !emailOk(v)) fail(400, '사업자 이메일 형식을 확인해 주세요.', 'EMAIL');
     if (k === 'legal.effective' && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) fail(400, '시행일은 2026-11-17 형식으로 적어 주세요.', 'DATE');
+    if ((k === 'seo.google' || k === 'seo.bing') && v) {
+      const m = String(b[k]).match(/content=["']?([^"'\s>]+)/); if (m) v = m[1];   // 메타 태그를 통째로 붙여 넣어도 값만 꺼내요
+      if (!/^[A-Za-z0-9_\-.]{8,120}$/.test(v)) fail(400, '소유확인 코드는 메타 태그의 content 값(영문·숫자)만 넣어 주세요.', 'SEO_CODE');
+    }
+    if (k === 'seo.daum' && v) {
+      v = String(b[k]).trim().slice(0, 300);
+      if (!/^#DaumWebMasterTool:[A-Za-z0-9]+:[^\s<>]+$/.test(v)) fail(400, '다음 웹마스터도구가 알려 준 #DaumWebMasterTool:... 한 줄을 그대로 넣어 주세요.', 'SEO_DAUM');
+    }
     if (before[k] === v) continue;
     changed.push(k);
     stmts.push(db.prepare(`INSERT INTO settings(key,value,updated_at) VALUES(?1,?2,?3)
@@ -771,4 +781,40 @@ async function backup(ctx, me) {
       'content-disposition': `attachment; filename="yeodeol-admin-backup-${kstDay()}.json"`,
     },
   });
+}
+
+/* ════════ 검색엔진에 새 글 알리기 (IndexNow) ════════
+   사이트맵의 주소 전체를 IndexNow 로 보냅니다. 한 번 보내면 빙·네이버·얀덱스 등 참여 검색엔진이 함께 받아요.
+   ChatGPT 검색은 빙 색인을 쓰기 때문에, 새 글을 AI 검색에 빨리 알리는 데도 쓰여요. */
+const INDEXNOW_ENDPOINTS = ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow'];
+async function indexNowState(ctx) {
+  const db = ctx.env.DB;
+  const r = await db.prepare(`SELECT value FROM settings WHERE key='_indexnow'`).first();
+  let last = null; try { last = r ? JSON.parse(r.value) : null; } catch {}
+  return json({ key: INDEXNOW_KEY, keyUrl: `https://yeodeol.kr/${INDEXNOW_KEY}.txt`, last });
+}
+async function indexNowSubmit(ctx, me) {
+  need(me, 'manager');
+  const { env, request } = ctx;
+  const db = env.DB;
+  await limit(db, 'indexnow', 6, 3600);
+  const host = 'yeodeol.kr';
+  const smReq = new Request(new URL('/sitemap.xml', request.url).toString());
+  const smRes = env.ASSETS ? await env.ASSETS.fetch(smReq) : await fetch(`https://${host}/sitemap.xml`);
+  const xml = await smRes.text();
+  const urls = [...xml.matchAll(/<loc>(https:\/\/yeodeol\.kr[^<]*)<\/loc>/g)].map(m => m[1]).slice(0, 10000);
+  if (!urls.length) fail(500, '사이트맵에서 주소를 찾지 못했어요.', 'NO_URLS');
+  const body = JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: `https://${host}/${INDEXNOW_KEY}.txt`, urlList: urls });
+  const results = [];
+  for (const ep of INDEXNOW_ENDPOINTS) {
+    try {
+      const r = await fetch(ep, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body });
+      results.push({ endpoint: new URL(ep).host, status: r.status });
+    } catch (e) { results.push({ endpoint: new URL(ep).host, status: 0, error: String(e.message || e).slice(0, 80) }); }
+  }
+  const last = { at: nowIso(), count: urls.length, results, by: me.name };
+  await db.prepare(`INSERT INTO settings(key,value,updated_at) VALUES('_indexnow',?1,?2)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at`).bind(JSON.stringify(last), last.at).run();
+  await audit(db, me, 'seo.indexnow', `${urls.length}개 주소`, results.map(r => `${r.endpoint} ${r.status}`).join(', '));
+  return json({ ok: true, ...last });
 }

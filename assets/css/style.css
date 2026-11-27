@@ -697,3 +697,43 @@ section.block{margin:56px 0 0;}
   .doc th,.doc .box{background:#1F2124;}
 }
 @media print{ .notice-bar,.sheet-ov{display:none!important;} }
+
+/* ══════════════════════════════════════════════════════
+   읽을거리 · 검색용 안내 (2027 · 일간 · 오행 · 십성 · 띠 · 가이드)
+   ══════════════════════════════════════════════════════ */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);max-width:760px;margin:22px auto 0;}
+.crumbs a{color:var(--sub);}
+.crumbs a:hover{color:var(--ink);text-decoration:underline;}
+.crumbs [aria-current]{color:var(--ink);font-weight:600;}
+.doc.learn{margin-top:14px;}
+.doc .updated{font-size:12px;color:var(--mute);margin:8px 0 0;}
+.doc a{color:var(--brand-deep);}
+.doc a:hover{text-decoration:underline;}
+.answer{background:var(--brand-soft);border:1px solid #D3E6DA;border-radius:var(--r-md);padding:16px 18px;margin:0 0 6px;}
+.answer p{margin:0;font-size:15px;line-height:1.95;color:var(--ink);}
+.doc table.kv-t th{width:150px;}
+.doc small{font-size:11.5px;color:var(--mute);font-weight:400;}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:var(--r-pill);padding:2px 10px;background:var(--brand-soft);color:var(--brand-deep);border:1px solid #D3E6DA;margin-right:4px;}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:16px 0 8px;}
+.hub-card{display:block;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;background:var(--card);color:inherit;transition:border-color .15s,transform .15s;}
+.hub-card:hover{border-color:var(--brand);text-decoration:none!important;transform:translateY(-1px);}
+.hub-card b{display:block;font-size:15px;margin-bottom:5px;color:var(--ink);}
+.hub-card span{display:block;font-size:12.5px;color:var(--sub);line-height:1.7;}
+.ilju-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0;}
+.ilju-links a{display:block;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-weight:600;font-size:14px;background:var(--card);}
+.ilju-links a small{display:block;font-weight:400;margin-top:2px;}
+.rel-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.rel-links a{font-size:13px;border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 13px;color:var(--sub);background:var(--card);}
+.rel-links a:hover{border-color:var(--brand);color:var(--brand-deep);text-decoration:none;}
+.learn-cta{margin-top:34px;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:#FAFAF6;}
+.learn-cta p{margin:0 0 12px;font-size:14px;color:var(--sub);}
+.learn-cta .cta-row{display:flex;gap:10px;flex-wrap:wrap;}
+.seo-about{max-width:760px;margin-top:40px;border-top:1px solid var(--line);padding-top:28px;}
+.seo-about h2{font-size:17px;font-weight:700;margin:0 0 12px;}
+.seo-about p{font-size:14px;line-height:1.95;color:var(--sub);margin:0 0 10px;}
+.seo-about .faq{margin-top:10px;}
+@media (prefers-color-scheme: dark){
+  .answer{background:#1E2A23;border-color:#2B3A31;} .answer p{color:var(--ink);}
+  .hub-card,.ilju-links a,.rel-links a{background:#1A1C1E;}
+  .learn-cta{background:#1A1C1E;}
+}

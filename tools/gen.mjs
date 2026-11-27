@@ -179,7 +179,7 @@ for (let i = 0; i < 60; i++) {
     text: `${kr}일주(${gz})는 ${el}(${EL_H[STEM_EL[s]]})의 ${SP.noun}가 ${BP.animal}의 자리에 앉은 날이에요. 자주 하는 것 — ${SP.t1} ${SP.t2} ${BP.t} 오해받기 쉬운 지점 — ${BP.mis} 이 글자를 잘 쓰는 법 — ${SP.use}` });
 
   const related = [1, 2, 3].map(k => {
-    const j = (i + k * 12) % 60; // 같은 지지 계열 대신 같은 일간의 다른 일지
+    const j = (i + k * 10) % 60; // 같은 일간(천간)의 다른 일지 — 10칸씩 건너면 천간은 그대로, 지지만 바뀐다
     const js2 = j % 10, jb = j % 12;
     return { gz: STEMS[js2] + BRANCHES[jb], kr: STEMS_KR[js2] + BRANCHES_KR[jb], slug: S_ROM[js2] + B_ROM[jb] };
   });
@@ -227,7 +227,7 @@ ${F.html}
         <a class="btn btn-soft btn-sm" href="/ilju">예순 일주 전부 보기</a>
       </div>
       <p style="font-size:12.5px;color:var(--mute);margin:16px 0 0;">같은 ${STEMS_KR[s]} 일간의 다른 자리 —
-        ${related.map(r => `<a href="/ilju/${r.slug}" style="color:var(--brand-deep);">${r.kr}일주</a>`).join(' · ')}</p>
+        ${related.map(r => `<a href="/ilju/${r.slug}" style="color:var(--brand-deep);">${r.kr}일주</a>`).join(' · ')} · <a href="/ilgan/${S_ROM[s]}" style="color:var(--brand-deep);">${STEMS_KR[s]}${EL[STEM_EL[s]]} 일간 풀이</a></p>
     </section>
   </article>`;
 

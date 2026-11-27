@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>주역 예순네 괘 — 여덟글자</title>
-<meta name="description" content="하늘과 땅, 물과 불이 만드는 예순네 개의 장면. 오늘의 괘를 일진에서 뽑아 읽어요.">
+<title>주역 64괘 풀이 — 오늘의 괘와 괘 이름 뜻 — 여덟글자</title>
+<meta name="description" content="주역 예순네 괘를 현대어로 풀었어요. 오늘의 일진에서 고른 괘 하나와 상괘·하괘의 뜻, 오늘 해 볼 일 하나를 무료로 볼 수 있어요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yeodeol.kr/juyeok">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +14,22 @@
 <link rel="icon" href="/assets/icons/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="여덟글자 읽을거리" href="https://yeodeol.kr/rss.xml">
 <meta name="theme-color" content="#35714F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여덟글자">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="주역 예순네 괘 — 여덟글자">
-<meta property="og:description" content="하늘과 땅, 물과 불이 만드는 예순네 개의 장면. 오늘의 괘를 일진에서 뽑아 읽어요.">
+<meta property="og:title" content="주역 64괘 풀이 — 오늘의 괘와 괘 이름 뜻 — 여덟글자">
+<meta property="og:description" content="주역 예순네 괘를 현대어로 풀었어요. 오늘의 일진에서 고른 괘 하나와 상괘·하괘의 뜻, 오늘 해 볼 일 하나를 무료로 볼 수 있어요.">
 <meta property="og:url" content="https://yeodeol.kr/juyeok">
 <meta property="og:image" content="https://yeodeol.kr/assets/img/og-time.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261120a">
+<!-- seo:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 주역","url":"https://yeodeol.kr/juyeok","description":"주역 예순네 괘를 현대어로 풀었어요. 오늘의 일진에서 고른 괘 하나와 상괘·하괘의 뜻, 오늘 해 볼 일 하나를 무료로 볼 수 있어요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"주역 64괘 풀이","item":"https://yeodeol.kr/juyeok"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"오늘의 괘는 어떻게 뽑나요?","acceptedAnswer":{"@type":"Answer","text":"오늘의 일진(예순 갑자 가운데 오늘의 두 글자)에서 상괘와 하괘를 정해 예순네 괘 가운데 하나를 골라요."}},{"@type":"Question","name":"괘 번호는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"전통적인 문왕 괘 순서의 번호예요. 1번 중천건, 2번 중지곤으로 시작해요."}}]}]}</script>
+<!-- /seo:ld -->
+<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -46,17 +51,29 @@
       주역은 점서이기 전에 세상을 여덟 가지 재료 — 하늘 · 연못 · 불 · 우레 · 바람 · 물 · 산 · 땅 — 로
       읽는 책이에요. 그 여덟이 위아래로 겹쳐 예순네 개의 장면이 돼요. 여덟글자는 하루에 하나,
       오늘의 일진으로 괘를 뽑아 그 장면을 오늘의 렌즈로 건네 드려요.</p>
-    <div class="hex-grid" id="jGrid"></div>
+    <div class="hex-grid" id="jGrid"><!-- seo:pre --><div class="hex-cell"><span class="sym">☰<br>☰</span><b>1. 중천건</b></div><div class="hex-cell"><span class="sym">☰<br>☱</span><b>10. 천택리</b></div><div class="hex-cell"><span class="sym">☰<br>☲</span><b>13. 천화동인</b></div><div class="hex-cell"><span class="sym">☰<br>☳</span><b>25. 천뢰무망</b></div><div class="hex-cell"><span class="sym">☰<br>☴</span><b>44. 천풍구</b></div><div class="hex-cell"><span class="sym">☰<br>☵</span><b>6. 천수송</b></div><div class="hex-cell"><span class="sym">☰<br>☶</span><b>33. 천산돈</b></div><div class="hex-cell"><span class="sym">☰<br>☷</span><b>12. 천지비</b></div><div class="hex-cell"><span class="sym">☱<br>☰</span><b>43. 택천쾌</b></div><div class="hex-cell"><span class="sym">☱<br>☱</span><b>58. 중택태</b></div><div class="hex-cell"><span class="sym">☱<br>☲</span><b>49. 택화혁</b></div><div class="hex-cell"><span class="sym">☱<br>☳</span><b>17. 택뢰수</b></div><div class="hex-cell"><span class="sym">☱<br>☴</span><b>28. 택풍대과</b></div><div class="hex-cell"><span class="sym">☱<br>☵</span><b>47. 택수곤</b></div><div class="hex-cell"><span class="sym">☱<br>☶</span><b>31. 택산함</b></div><div class="hex-cell"><span class="sym">☱<br>☷</span><b>45. 택지췌</b></div><div class="hex-cell"><span class="sym">☲<br>☰</span><b>14. 화천대유</b></div><div class="hex-cell"><span class="sym">☲<br>☱</span><b>38. 화택규</b></div><div class="hex-cell"><span class="sym">☲<br>☲</span><b>30. 중화리</b></div><div class="hex-cell"><span class="sym">☲<br>☳</span><b>21. 화뢰서합</b></div><div class="hex-cell"><span class="sym">☲<br>☴</span><b>50. 화풍정</b></div><div class="hex-cell"><span class="sym">☲<br>☵</span><b>64. 화수미제</b></div><div class="hex-cell"><span class="sym">☲<br>☶</span><b>56. 화산려</b></div><div class="hex-cell"><span class="sym">☲<br>☷</span><b>35. 화지진</b></div><div class="hex-cell"><span class="sym">☳<br>☰</span><b>34. 뇌천대장</b></div><div class="hex-cell"><span class="sym">☳<br>☱</span><b>54. 뇌택귀매</b></div><div class="hex-cell"><span class="sym">☳<br>☲</span><b>55. 뇌화풍</b></div><div class="hex-cell"><span class="sym">☳<br>☳</span><b>51. 중뢰진</b></div><div class="hex-cell"><span class="sym">☳<br>☴</span><b>32. 뇌풍항</b></div><div class="hex-cell"><span class="sym">☳<br>☵</span><b>40. 뇌수해</b></div><div class="hex-cell"><span class="sym">☳<br>☶</span><b>62. 뇌산소과</b></div><div class="hex-cell"><span class="sym">☳<br>☷</span><b>16. 뇌지예</b></div><div class="hex-cell"><span class="sym">☴<br>☰</span><b>9. 풍천소축</b></div><div class="hex-cell"><span class="sym">☴<br>☱</span><b>61. 풍택중부</b></div><div class="hex-cell"><span class="sym">☴<br>☲</span><b>37. 풍화가인</b></div><div class="hex-cell"><span class="sym">☴<br>☳</span><b>42. 풍뢰익</b></div><div class="hex-cell"><span class="sym">☴<br>☴</span><b>57. 중풍손</b></div><div class="hex-cell"><span class="sym">☴<br>☵</span><b>59. 풍수환</b></div><div class="hex-cell"><span class="sym">☴<br>☶</span><b>53. 풍산점</b></div><div class="hex-cell"><span class="sym">☴<br>☷</span><b>20. 풍지관</b></div><div class="hex-cell"><span class="sym">☵<br>☰</span><b>5. 수천수</b></div><div class="hex-cell"><span class="sym">☵<br>☱</span><b>60. 수택절</b></div><div class="hex-cell"><span class="sym">☵<br>☲</span><b>63. 수화기제</b></div><div class="hex-cell"><span class="sym">☵<br>☳</span><b>3. 수뢰둔</b></div><div class="hex-cell"><span class="sym">☵<br>☴</span><b>48. 수풍정</b></div><div class="hex-cell"><span class="sym">☵<br>☵</span><b>29. 중수감</b></div><div class="hex-cell"><span class="sym">☵<br>☶</span><b>39. 수산건</b></div><div class="hex-cell"><span class="sym">☵<br>☷</span><b>8. 수지비</b></div><div class="hex-cell"><span class="sym">☶<br>☰</span><b>26. 산천대축</b></div><div class="hex-cell"><span class="sym">☶<br>☱</span><b>41. 산택손</b></div><div class="hex-cell"><span class="sym">☶<br>☲</span><b>22. 산화비</b></div><div class="hex-cell"><span class="sym">☶<br>☳</span><b>27. 산뢰이</b></div><div class="hex-cell"><span class="sym">☶<br>☴</span><b>18. 산풍고</b></div><div class="hex-cell"><span class="sym">☶<br>☵</span><b>4. 산수몽</b></div><div class="hex-cell"><span class="sym">☶<br>☶</span><b>52. 중산간</b></div><div class="hex-cell"><span class="sym">☶<br>☷</span><b>23. 산지박</b></div><div class="hex-cell"><span class="sym">☷<br>☰</span><b>11. 지천태</b></div><div class="hex-cell"><span class="sym">☷<br>☱</span><b>19. 지택림</b></div><div class="hex-cell"><span class="sym">☷<br>☲</span><b>36. 지화명이</b></div><div class="hex-cell"><span class="sym">☷<br>☳</span><b>24. 지뢰복</b></div><div class="hex-cell"><span class="sym">☷<br>☴</span><b>46. 지풍승</b></div><div class="hex-cell"><span class="sym">☷<br>☵</span><b>7. 지수사</b></div><div class="hex-cell"><span class="sym">☷<br>☶</span><b>15. 지산겸</b></div><div class="hex-cell"><span class="sym">☷<br>☷</span><b>2. 중지곤</b></div><!-- /seo:pre --></div>
   </section>
+<!-- seo:body -->
+  <section class="block seo-about" aria-labelledby="seoH-juyeok">
+    <h2 id="seoH-juyeok">주역 괘는 이렇게 읽어요</h2>
+    <p>주역의 괘는 위 괘(상괘)와 아래 괘(하괘), 두 개의 팔괘가 겹친 모양이에요. 팔괘는 하늘(乾)·못(兌)·불(離)·우레(震)·바람(巽)·물(坎)·산(艮)·땅(坤) 여덟 가지라, 겹치면 예순네 괘가 돼요.</p>
+    <p>괘 이름은 위아래 자연물을 이어 붙여 읽어요. 화천대유는 불(화)이 하늘(천) 위에 있는 괘, 지천태는 땅(지)이 하늘(천) 위에 있는 괘예요. 오늘의 괘는 그날의 일진에서 상괘와 하괘를 정해 골라요.</p>
+    <div class="faq">
+      <details><summary>오늘의 괘는 어떻게 뽑나요?</summary><p>오늘의 일진(예순 갑자 가운데 오늘의 두 글자)에서 상괘와 하괘를 정해 예순네 괘 가운데 하나를 골라요.</p></details>
+      <details><summary>괘 번호는 무엇인가요?</summary><p>전통적인 문왕 괘 순서의 번호예요. 1번 중천건, 2번 중지곤으로 시작해요.</p></details>
+    </div>
+    <div class="rel-links" aria-label="함께 읽기"><a href="/">오늘의 운세</a><a href="/dict">사주 용어 사전</a></div>
+  </section>
+  <!-- /seo:body -->
 </main>
 
 <footer class="site-foot"></footer>
 <nav class="tabbar" aria-label="하단 메뉴"></nav>
 
 <script type="module">
-import { boot } from '/assets/js/app.js?v=20261120a';
-import { dayPillarIndex } from '/assets/js/saju.js?v=20261120a';
-import { TRIGRAM, HEX, HEX_ACTION } from '/assets/js/content3.js?v=20261120a';
+import { boot } from '/assets/js/app.js?v=20261128a';
+import { dayPillarIndex } from '/assets/js/saju.js?v=20261128a';
+import { TRIGRAM, HEX, HEX_ACTION } from '/assets/js/content3.js?v=20261128a';
 const ctx = boot(null);
 const { t } = ctx;
 document.getElementById('jDate').textContent = `${t.y}년 ${t.mo}월 ${t.d}일 · ${t.gz}일`;

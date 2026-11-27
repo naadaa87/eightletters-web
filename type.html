@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마흔 가지 유형 — 여덟글자</title>
-<meta name="description" content="일간 열에 태어난 계절 넷을 곱한 마흔 가지 유형. 당신은 어떤 계절의 어떤 글자인가요.">
+<title>사주 성격 유형 40가지 — 일간과 태어난 계절로 보는 나 — 여덟글자</title>
+<meta name="description" content="일간 열 가지와 태어난 계절 네 가지를 겹친 마흔 가지 성격 유형. 봄에 난 큰 나무부터 겨울의 봄비까지, 생년월일로 내 유형을 무료로 찾아요.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://yeodeol.kr/type">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +14,22 @@
 <link rel="icon" href="/assets/icons/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
 <link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="여덟글자 읽을거리" href="https://yeodeol.kr/rss.xml">
 <meta name="theme-color" content="#35714F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="여덟글자">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="마흔 가지 유형 — 여덟글자">
-<meta property="og:description" content="일간 열에 태어난 계절 넷을 곱한 마흔 가지 유형. 당신은 어떤 계절의 어떤 글자인가요.">
+<meta property="og:title" content="사주 성격 유형 40가지 — 일간과 태어난 계절로 보는 나 — 여덟글자">
+<meta property="og:description" content="일간 열 가지와 태어난 계절 네 가지를 겹친 마흔 가지 성격 유형. 봄에 난 큰 나무부터 겨울의 봄비까지, 생년월일로 내 유형을 무료로 찾아요.">
 <meta property="og:url" content="https://yeodeol.kr/type">
 <meta property="og:image" content="https://yeodeol.kr/assets/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261120a">
+<!-- seo:ld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"CollectionPage","name":"여덟글자 마흔 가지 유형","url":"https://yeodeol.kr/type","description":"일간 열 가지와 태어난 계절 네 가지를 겹친 마흔 가지 성격 유형. 봄에 난 큰 나무부터 겨울의 봄비까지, 생년월일로 내 유형을 무료로 찾아요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"여덟글자","url":"https://yeodeol.kr/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"사주 성격 유형 40가지","item":"https://yeodeol.kr/type"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"내 유형은 어떻게 알아요?","acceptedAnswer":{"@type":"Answer","text":"내 사주 화면에서 생년월일을 넣으면 일간과 태어난 계절로 유형이 바로 나와요."}},{"@type":"Question","name":"MBTI와 같은 건가요?","acceptedAnswer":{"@type":"Answer","text":"아니에요. 성격 검사가 아니라 태어난 날과 계절의 글자로 정해지는 분류라, 바뀌지 않는 대신 쓰는 법이 여러 갈래예요."}}]}]}</script>
+<!-- /seo:ld -->
+<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -38,17 +43,29 @@
       나를 대표하는 글자인 일간 열 가지에, 태어난 달의 계절 넷을 곱해 마흔 가지로 나눠요.
       유형은 등급이 아니에요. 어느 계절의 어떤 글자로 태어났는지, 그뿐이에요.</p>
     <div id="myType"></div>
-    <div class="type-grid" id="tGrid" style="margin-top:16px;"></div>
+    <div class="type-grid" id="tGrid" style="margin-top:16px;"><!-- seo:pre --><div class="type-cell"><span class="tn">봄에 난 큰 나무</span><span class="ts">甲 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 큰 나무</span><span class="ts">甲 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 큰 나무</span><span class="ts">甲 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 큰 나무</span><span class="ts">甲 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 풀과 덩굴</span><span class="ts">乙 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 풀과 덩굴</span><span class="ts">乙 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 풀과 덩굴</span><span class="ts">乙 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 풀과 덩굴</span><span class="ts">乙 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 태양</span><span class="ts">丙 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 태양</span><span class="ts">丙 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 태양</span><span class="ts">丙 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 태양</span><span class="ts">丙 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 등불</span><span class="ts">丁 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 등불</span><span class="ts">丁 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 등불</span><span class="ts">丁 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 등불</span><span class="ts">丁 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 너른 산</span><span class="ts">戊 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 너른 산</span><span class="ts">戊 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 너른 산</span><span class="ts">戊 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 너른 산</span><span class="ts">戊 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 기름진 밭</span><span class="ts">己 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 기름진 밭</span><span class="ts">己 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 기름진 밭</span><span class="ts">己 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 기름진 밭</span><span class="ts">己 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 단단한 쇠</span><span class="ts">庚 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 단단한 쇠</span><span class="ts">庚 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 단단한 쇠</span><span class="ts">庚 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 단단한 쇠</span><span class="ts">庚 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 맑은 보석</span><span class="ts">辛 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 맑은 보석</span><span class="ts">辛 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 맑은 보석</span><span class="ts">辛 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 맑은 보석</span><span class="ts">辛 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 큰 강</span><span class="ts">壬 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 큰 강</span><span class="ts">壬 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 큰 강</span><span class="ts">壬 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 큰 강</span><span class="ts">壬 일간 · 겨울생</span></div><div class="type-cell"><span class="tn">봄에 난 새벽 이슬</span><span class="ts">癸 일간 · 봄생</span></div><div class="type-cell"><span class="tn">여름의 새벽 이슬</span><span class="ts">癸 일간 · 여름생</span></div><div class="type-cell"><span class="tn">가을에 여문 새벽 이슬</span><span class="ts">癸 일간 · 가을생</span></div><div class="type-cell"><span class="tn">겨울을 견딘 새벽 이슬</span><span class="ts">癸 일간 · 겨울생</span></div><!-- /seo:pre --></div>
   </section>
+<!-- seo:body -->
+  <section class="block seo-about" aria-labelledby="seoH-type">
+    <h2 id="seoH-type">마흔 가지 유형은 이렇게 나와요</h2>
+    <p>태어난 날의 일간 열 가지(갑목~계수)와 태어난 계절 네 가지(봄·여름·가을·겨울)를 겹쳐 마흔 가지 유형을 만들었어요. 같은 큰 나무라도 봄에 난 나무와 겨울에 난 나무는 필요한 게 달라요.</p>
+    <p>계절은 태어난 달의 지지로 정해요. 인·묘·진월은 봄, 사·오·미월은 여름, 신·유·술월은 가을, 해·자·축월은 겨울이에요.</p>
+    <div class="faq">
+      <details><summary>내 유형은 어떻게 알아요?</summary><p>내 사주 화면에서 생년월일을 넣으면 일간과 태어난 계절로 유형이 바로 나와요.</p></details>
+      <details><summary>MBTI와 같은 건가요?</summary><p>아니에요. 성격 검사가 아니라 태어난 날과 계절의 글자로 정해지는 분류라, 바뀌지 않는 대신 쓰는 법이 여러 갈래예요.</p></details>
+    </div>
+    <div class="rel-links" aria-label="함께 읽기"><a href="/ilgan">일간 10</a><a href="/saju">내 사주</a><a href="/guide/saju-palja">사주팔자란?</a></div>
+  </section>
+  <!-- /seo:body -->
 </main>
 
 <footer class="site-foot"></footer>
 <nav class="tabbar" aria-label="하단 메뉴"></nav>
 
 <script type="module">
-import { boot } from '/assets/js/app.js?v=20261120a';
-import { STEM_P, SEASON4, branchSeason, typeName } from '/assets/js/content3.js?v=20261120a';
-import { STEMS } from '/assets/js/saju.js?v=20261120a';
+import { boot } from '/assets/js/app.js?v=20261128a';
+import { STEM_P, SEASON4, branchSeason, typeName } from '/assets/js/content3.js?v=20261128a';
+import { STEMS } from '/assets/js/saju.js?v=20261128a';
 const ctx = boot(null);
 const { mine } = ctx;
 let myS = -1, mySe = -1;
