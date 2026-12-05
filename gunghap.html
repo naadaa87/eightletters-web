@@ -27,7 +27,7 @@
 <!-- seo:ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 궁합","url":"https://yeodeol.kr/gunghap","description":"두 사람의 생년월일로 보는 무료 사주 궁합. 점수 대신 일간·일지·오행으로 관계의 날씨를 설명해요. 연인·동료·가족·친구로 바꿔 읽고, 상대 생일을 몰라도 링크로 초대할 수 있어요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"무료 궁합","item":"https://yeodeol.kr/gunghap"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"궁합 점수는 왜 없나요?","acceptedAnswer":{"@type":"Answer","text":"숫자 하나로 줄이면 어디서 맞고 어디서 엇갈리는지가 사라져요. 대신 관계의 날씨와 서로를 대하는 방법을 알려 드려요."}},{"@type":"Question","name":"상대 생년월일을 모르면요?","acceptedAnswer":{"@type":"Answer","text":"링크로 초대해 상대가 직접 입력하게 할 수 있어요. 상대의 정보는 상대 기기에만 남아요."}},{"@type":"Question","name":"띠 궁합과 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"띠 궁합은 태어난 해 한 글자만 보지만, 여기서는 태어난 날(일주)을 중심으로 봐서 생활 속 궁합이 더 잘 드러나요."}}]}]}</script>
 <!-- /seo:ld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261205a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -216,13 +216,13 @@
 
 <script type="module">
 import { boot, store, getProfile, getRelations, saveRelation, removeRelation, wirePayButtons,
-         shareLink, copyShareLink, toast, downloadCanvas, WEATHER, dateKey } from '/assets/js/app.js?v=20261128a';
+         shareLink, copyShareLink, toast, downloadCanvas, WEATHER, dateKey } from '/assets/js/app.js?v=20261205a';
 import { fourPillars, tenGod, TEN_GODS, tenGodDirection, coupleWeather, branchRelation,
          REL_KIND, REL_HANJA, stemRelation, elementComplement, fmt, STEMS, BRANCHES,
-         STEMS_KR, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA, todayInfo } from '/assets/js/saju.js?v=20261128a';
-import { WX_STATE, LENS, LENS_LINE, LAYERS, MALTU_FREE, MALTU_SITUATIONS } from '/assets/js/content2.js?v=20261128a';
-import { L2_TEXT, L34_PREVIEW } from '/assets/js/content3.js?v=20261128a';
-import { TEN_GOD_DAY, EL_THEME } from '/assets/js/content.js?v=20261128a';
+         STEMS_KR, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA, todayInfo } from '/assets/js/saju.js?v=20261205a';
+import { WX_STATE, LENS, LENS_LINE, LAYERS, MALTU_FREE, MALTU_SITUATIONS } from '/assets/js/content2.js?v=20261205a';
+import { L2_TEXT, L34_PREVIEW } from '/assets/js/content3.js?v=20261205a';
+import { TEN_GOD_DAY, EL_THEME } from '/assets/js/content.js?v=20261205a';
 
 const ctx = boot('gh');
 const { t, theme, mine } = ctx;

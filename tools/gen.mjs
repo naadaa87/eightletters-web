@@ -4,6 +4,7 @@
 import { writeFileSync, mkdirSync } from 'fs';
 import { STEM_P, BRANCH_P, TERM_EXTRA } from '../assets/js/content3.js';
 import { TERM_MEANING } from '../assets/js/content2.js';
+import { iljuDeep, termDeep } from './deep.mjs';
 
 const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
@@ -170,13 +171,14 @@ for (let i = 0; i < 60; i++) {
   const alias = `${BP.place}의 ${SP.noun}`;
   const el = EL[STEM_EL[s]];
   const F = iljuFacts(i, s, b, kr, BP);
-  const title = `${kr}일주 — ${alias}`;
+  const D = iljuDeep(i, F, tenGod, { alias, noun: SP.noun, el });
+  const title = `${kr}일주 성격·특징 — ${alias}`;
   const desc = `${kr}일주(${gz})의 성격과 결. 일지 ${F.god} · 십이운성 ${F.stage} · 납음 ${F.nm}까지, 점수도 등급도 없이 읽는 ${kr}일주 이야기.`;
   const path = `/ilju/${slug}`;
   iljuLinks.push({ gz, kr, slug, s, b });
   urls.push(path);
   feed.push({ title: `${kr}일주 — ${alias}`, path, cat: '일주',
-    text: `${kr}일주(${gz})는 ${el}(${EL_H[STEM_EL[s]]})의 ${SP.noun}가 ${BP.animal}의 자리에 앉은 날이에요. 자주 하는 것 — ${SP.t1} ${SP.t2} ${BP.t} 오해받기 쉬운 지점 — ${BP.mis} 이 글자를 잘 쓰는 법 — ${SP.use}` });
+    text: `${kr}일주(${gz})는 ${el}(${EL_H[STEM_EL[s]]})의 ${SP.noun}${(SP.noun.charCodeAt(SP.noun.length - 1) - 0xac00) % 28 ? '이' : '가'} ${BP.animal}의 자리에 앉은 날이에요. 자주 하는 것 — ${SP.t1} ${SP.t2} ${BP.t} 오해받기 쉬운 지점 — ${BP.mis} 이 글자를 잘 쓰는 법 — ${SP.use}` });
 
   const related = [1, 2, 3].map(k => {
     const j = (i + k * 10) % 60; // 같은 일간(천간)의 다른 일지 — 10칸씩 건너면 천간은 그대로, 지지만 바뀐다
@@ -184,19 +186,17 @@ for (let i = 0; i < 60; i++) {
     return { gz: STEMS[js2] + BRANCHES[jb], kr: STEMS_KR[js2] + BRANCHES_KR[jb], slug: S_ROM[js2] + B_ROM[jb] };
   });
 
-  const jsonld = `<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"${kr}일주 — ${alias}","inLanguage":"ko","author":{"@type":"Organization","name":"여덟글자"},"publisher":{"@type":"Organization","name":"여덟글자"},"mainEntityOfPage":"${SITE}${path}"}
-</script>`;
+  const jsonld = D.ld;
 
-  const body = `  <article class="block" style="max-width:720px;">
+  const body = D.crumbs + `  <article class="block" style="max-width:720px;">
     <div class="ilju-head">
       <div class="seal">${seal2(STEMS[s], BRANCHES[b])}</div>
       <div>
         <h1 class="ilju-alias">${alias}</h1>
-        <p class="ilju-sub">${kr}일주 · ${gz} · ${el}(${EL_H[STEM_EL[s]]})의 ${SP.noun}가 ${BP.animal}의 자리에 앉았어요</p>
+        <p class="ilju-sub">${kr}일주 · ${gz} · ${el}(${EL_H[STEM_EL[s]]})의 ${SP.noun}${(SP.noun.charCodeAt(SP.noun.length - 1) - 0xac00) % 28 ? '이' : '가'} ${BP.animal}의 자리에 앉았어요</p>
       </div>
     </div>
-
+${D.answer}
     <section class="ilju-sec">
       <p style="font-size:14.5px;line-height:2;color:var(--sub);">일주는 태어난 날의 두 글자예요. 여덟 글자 중에서 나의 성격과 가장 가까운 자리라, 일주 하나만 읽어도 절반은 만난 셈이에요. 아래는 ${kr}일주로 태어난 사람들이 자주 보이는 결이에요. 전부는 아니어도, 몇 줄에서는 멈추게 될 거예요.</p>
     </section>
@@ -219,7 +219,7 @@ for (let i = 0; i < 60; i++) {
       <p class="gyeol-action" id="todayLine" style="margin-top:12px;"></p>
     </section>
 
-${F.html}
+${F.html}${D.html}${D.faqHtml}
     <section class="ilju-sec" style="border-top:1px solid var(--line);padding-top:20px;margin-top:30px;">
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;">이건 ${kr}일주 전체의 이야기예요. 당신의 나머지 여섯 글자가 이 결을 어떻게 바꾸는지는 여덟 글자를 다 놓아야 보여요.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -327,18 +327,19 @@ TERM_ORDER.forEach((name, i) => {
   const se = seasonOf(i);
   feed.push({ title: `${name}(${TERM_HANJA[name]}) — ${TERM_MEANING[name]}`, path, cat: '절기',
     text: `${name}은 ${TERM_MEANING[name]}. ${SEASON_TXT[se]} 이 보름을 지나는 법 — ${TERM_EXTRA[name]}` });
-  const desc = `${name}(${TERM_HANJA[name]})의 뜻과 날짜. 양력 ${TERM_WHEN[name]}에 드는 절기로, ${TERM_MEANING[name]}${hasJong(TERM_MEANING[name]) ? '이에요' : '예요'}. 풍습과 사주에서의 자리, 이 보름을 지나는 법까지.`;
-  const jsonld = `<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"${name} — ${TERM_MEANING[name]}","inLanguage":"ko","author":{"@type":"Organization","name":"여덟글자"},"publisher":{"@type":"Organization","name":"여덟글자"},"mainEntityOfPage":"${SITE}${path}"}
-</script>`;
+  const prevName = TERM_ORDER[(i + 23) % 24];
+  const D = termDeep(name, i, prevName, se, TERM_MEANING[name], TERM_HANJA[name]);
+  const desc = `2027년 ${eun(name)} ${D.t27.mo}월 ${D.t27.d}일 ${String(D.t27.h).padStart(2, '0')}:${String(D.t27.mi).padStart(2, '0')}. ${name}(${TERM_HANJA[name]})의 뜻과 2025~2030 날짜·시각. 양력 ${TERM_WHEN[name]}에 드는 절기로, ${TERM_MEANING[name]}${hasJong(TERM_MEANING[name]) ? '이에요' : '예요'}. 풍습과 사주에서의 자리, 이 보름을 지나는 법까지.`;
+  const jTitle = `${name} 뜻과 2027년 날짜 — ${TERM_MEANING[name]}`;
+  const jsonld = D.ld(path, jTitle, desc);
   const prev = TERM_ORDER[(i + 23) % 24], next = TERM_ORDER[(i + 1) % 24];
-  const body = `  <article class="block" style="max-width:720px;">
+  const body = D.crumbs(path) + `  <article class="block" style="max-width:720px;">
     <div class="jg-head">
       <h1>${name}</h1><span class="han">${TERM_HANJA[name]}</span>
       <span style="margin-left:auto;font-size:12px;color:var(--mute);">스물넷 중 ${i + 1}번째</span>
     </div>
     <p style="font-size:15px;color:var(--sub);margin:0 0 20px;">${TERM_MEANING[name]}</p>
-
+${D.answer}
     <section class="ilju-sec">
       <h2>이 절기의 자리</h2>
       <p>절기는 태양이 지나는 자리를 스물넷으로 나눈 것이에요. 날짜는 해마다 하루쯤 움직이지만 자리는 움직이지 않아요. ${SEASON_TXT[se]}</p>
@@ -349,7 +350,7 @@ TERM_ORDER.forEach((name, i) => {
       <p>양력으로 해마다 ${TERM_WHEN[name]}에 들어요. 태양이 황경 ${(315 + i * 15) % 360}도 자리를 지나는 때로, ${prev} 다음이고 ${next} 앞이에요. 다음 절기까지는 보름쯤 걸려요.</p>
       <p class="sec-note" id="jgWhen" style="margin-top:10px;"></p>
     </section>
-
+${D.html}
     <section class="ilju-sec">
       <h2>예부터 이렇게 보냈어요</h2>
       <p>${TERM_CUSTOM[name]}</p>
@@ -363,8 +364,9 @@ TERM_ORDER.forEach((name, i) => {
     <section class="ilju-sec">
       <h2>이 보름을 지나는 법</h2>
       <p>${TERM_EXTRA[name]}</p>
+      <p style="margin-top:10px;">이 계절의 오행은 <a href="/ohaeng/${D.season}">${EL[se]}(${EL_H[se]})</a>${hasJong(EL[se]) ? '이에요' : '예요'}. 오행이 내 사주에서 어떤 자리인지도 함께 읽어 보세요.</p>
     </section>
-
+${D.faqHtml}
     <section class="ilju-sec" style="border-top:1px solid var(--line);padding-top:20px;margin-top:30px;">
       <p style="font-size:13px;color:var(--sub);margin:0 0 14px;">이 절기가 당신에게 받는 계절인지 단련의 계절인지는 당신의 일간에 따라 달라져요. 절기 편지에서 이어서 읽을 수 있어요.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -383,9 +385,9 @@ const { t } = ctx;
 const sy = (t.mo === 1 || (t.mo === 2 && t.d < 4)) ? t.y - 1 : t.y;
 const tm = termsOfYear(sy).find(x => x.name === '${name}');
 if (tm) document.getElementById('jgWhen').textContent =
-  \`올해의 \${'${name}'}은 \${tm.mo}월 \${tm.d}일이에요.\`;`;
+  \`올해의 ${eun(name)} \${tm.mo}월 \${tm.d}일이에요.\`;`;
   writeFileSync(`../jeolgi/${slug}.html`,
-    head(`${name} — ${TERM_MEANING[name]}`, desc, path, 'og-jeolgi.jpg', jsonld) + body +
+    head(jTitle, desc, path, 'og-jeolgi.jpg', jsonld) + body +
     foot().replace("import { boot } from '/assets/js/app.js';\nboot(null);", js));
 });
 

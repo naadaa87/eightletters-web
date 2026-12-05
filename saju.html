@@ -27,7 +27,7 @@
 <!-- seo:ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 사주 계산기","url":"https://yeodeol.kr/saju","description":"생년월일과 태어난 시간으로 내 사주팔자 여덟 글자를 무료로 세워 드려요. 일간, 오행 분포, 오늘의 결까지 점수 없이 읽어요. 가입 없이, 기록은 내 기기에만 남아요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"무료 사주 풀이","item":"https://yeodeol.kr/saju"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"사주 풀이는 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 여덟 글자, 오행 분포, 오늘의 결은 모두 무료예요. 더 길게 읽는 리포트만 따로 있고, 그것도 첫 부분은 먼저 열어 드려요."}},{"@type":"Question","name":"태어난 시간을 모르면요?","acceptedAnswer":{"@type":"Answer","text":"시간을 비워 두면 시주를 빼고 여섯 글자로 읽어요. 일간과 오행의 큰 흐름은 그대로 보여요."}},{"@type":"Question","name":"음력 생일로 넣어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"양력 생일 기준이에요. 음력 생일만 알면 양력으로 바꿔서 넣어 주세요. 윤달이면 윤달 여부까지 확인해야 해요."}},{"@type":"Question","name":"다른 사이트와 결과가 달라요.","acceptedAnswer":{"@type":"Answer","text":"자시 기준(조자시·야자시), 서머타임 보정, 절기 경계 시각 차이 때문인 경우가 많아요. 여덟글자는 조자시와 서머타임 보정을 써요."}}]}]}</script>
 <!-- /seo:ld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261205a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -155,11 +155,11 @@
 <nav class="tabbar" aria-label="하단 메뉴"></nav>
 
 <script type="module">
-import { boot, store, getProfile, toast, downloadCanvas, copyShareLink, wirePayButtons, STEMS } from '/assets/js/app.js?v=20261128a';
-import { fourPillars, tenGod, TEN_GODS, fmt, STEMS_KR, BRANCHES, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261128a';
-import { STEM_DEF, EMPTY_EL_TIP, TEN_GOD_DAY, EL_THEME } from '/assets/js/content.js?v=20261128a';
-import { C02, C05_OVER, C05_LACK } from '/assets/js/content2.js?v=20261128a';
-import { typeName, branchSeason, SEASON4 } from '/assets/js/content3.js?v=20261128a';
+import { boot, store, getProfile, toast, downloadCanvas, copyShareLink, wirePayButtons, STEMS } from '/assets/js/app.js?v=20261205a';
+import { fourPillars, tenGod, TEN_GODS, fmt, STEMS_KR, BRANCHES, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261205a';
+import { STEM_DEF, EMPTY_EL_TIP, TEN_GOD_DAY, EL_THEME } from '/assets/js/content.js?v=20261205a';
+import { C02, C05_OVER, C05_LACK } from '/assets/js/content2.js?v=20261205a';
+import { typeName, branchSeason, SEASON4 } from '/assets/js/content3.js?v=20261205a';
 
 const ctx = boot('saju');
 const { t, theme } = ctx;

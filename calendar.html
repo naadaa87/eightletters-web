@@ -29,7 +29,7 @@
 <!-- seo:ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 만세력","url":"https://yeodeol.kr/calendar","description":"생년월일과 태어난 시간을 넣으면 연주·월주·일주·시주 여덟 글자와 그날의 절기를 바로 계산해요. 입춘·절기 경계와 서머타임까지 보정하는 무료 만세력이에요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"만세력","item":"https://yeodeol.kr/calendar"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"만세력이 뭔가요?","acceptedAnswer":{"@type":"Answer","text":"생년월일시를 천간·지지 여덟 글자로 바꿔 주는 달력이에요."}},{"@type":"Question","name":"음력 날짜도 되나요?","acceptedAnswer":{"@type":"Answer","text":"양력 날짜를 넣어 주세요. 음력 생일은 양력으로 바꿔서 넣으면 돼요."}},{"@type":"Question","name":"절기 경계에 태어났어요.","acceptedAnswer":{"@type":"Answer","text":"절기 바뀌는 시각을 분 단위로 계산해서 월주와 연주를 정해요. 경계 두 시간 안이면 화면에 알려 드려요."}}]}]}</script>
 <!-- /seo:ld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261205a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -76,8 +76,8 @@
 <nav class="tabbar" aria-label="하단 메뉴"></nav>
 
 <script type="module">
-import { boot, toast } from '/assets/js/app.js?v=20261128a';
-import { fourPillars, daeun, tenGod, TEN_GODS, termInfo, fmt, STEMS, BRANCHES, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261128a';
+import { boot, toast } from '/assets/js/app.js?v=20261205a';
+import { fourPillars, daeun, tenGod, TEN_GODS, termInfo, fmt, STEMS, BRANCHES, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261205a';
 const ctx = boot(null);
 const HOURS = [['23','자시 · 밤 11시'],['1','축시 · 새벽 1시'],['3','인시 · 새벽 3시'],['5','묘시 · 새벽 5시'],['7','진시 · 아침 7시'],['9','사시 · 오전 9시'],['11','오시 · 낮 11시'],['13','미시 · 오후 1시'],['15','신시 · 오후 3시'],['17','유시 · 오후 5시'],['19','술시 · 저녁 7시'],['21','해시 · 밤 9시']];
 const sel = document.getElementById('cH');

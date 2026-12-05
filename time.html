@@ -27,7 +27,7 @@
 <!-- seo:ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 시간 — 신년운세·대운","url":"https://yeodeol.kr/time","description":"내 사주로 펼치는 올해의 지도와 이달의 결, 열 해 단위 대운, 절기마다 오는 편지. 2027년 정미년 열두 달을 미리 펼쳐 볼 수 있어요. 길일·흉일 대신 시기의 성질을 읽어요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"2027 신년운세·이달의 운세·대운","item":"https://yeodeol.kr/time"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 신년운세도 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 내 여덟 글자를 만든 뒤 이 화면에서 2027년 열두 달 지도를 펼쳐 볼 수 있어요. 띠별 2027년 운세는 2027 신년운세 페이지에 따로 정리해 두었어요."}},{"@type":"Question","name":"길일과 흉일은 알려 주지 않나요?","acceptedAnswer":{"@type":"Answer","text":"좋은 날과 나쁜 날을 가르는 대신, 무엇을 하기 좋은 시기인지 성질로 읽어요."}},{"@type":"Question","name":"대운을 보려면 무엇이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"생년월일, 태어난 시간(모르면 비워도 돼요), 성별이 필요해요. 대운의 방향이 성별과 태어난 해의 음양으로 정해지기 때문이에요."}}]}]}</script>
 <!-- /seo:ld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261205a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -176,11 +176,11 @@
 <nav class="tabbar" aria-label="하단 메뉴"></nav>
 
 <script type="module">
-import { boot, store, getMoods, copyShareLink, downloadCanvas, toast, wirePayButtons, WEATHER, dateKey } from '/assets/js/app.js?v=20261128a';
+import { boot, store, getMoods, copyShareLink, downloadCanvas, toast, wirePayButtons, WEATHER, dateKey } from '/assets/js/app.js?v=20261205a';
 import { yearMonths, tenGod, TEN_GODS, daeun, termsOfYear, seasonElOfTerm, termInfo,
-         fmt, STEMS, BRANCHES, STEMS_KR, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261128a';
-import { MONTH_NAME, DAEUN_LINE, TERM_MEANING, SEASON_REL, YEAR_LINE } from '/assets/js/content2.js?v=20261128a';
-import { EL_THEME } from '/assets/js/content.js?v=20261128a';
+         fmt, STEMS, BRANCHES, STEMS_KR, BRANCHES_KR, ELEMENTS, ELEMENTS_HANJA } from '/assets/js/saju.js?v=20261205a';
+import { MONTH_NAME, DAEUN_LINE, TERM_MEANING, SEASON_REL, YEAR_LINE } from '/assets/js/content2.js?v=20261205a';
+import { EL_THEME } from '/assets/js/content.js?v=20261205a';
 
 const ctx = boot('time');
 const { t, theme, mine } = ctx;
@@ -191,7 +191,7 @@ else { document.getElementById('timeIntro').hidden = true; document.getElementBy
 
 /* 인트로용 · 이번 절기 편지 공개분 (개인화 없이) */
 function introLetter(){
-  import('/assets/js/content3.js?v=20261128a').then(C3 => {
+  import('/assets/js/content3.js?v=20261205a').then(C3 => {
     const cur = t.term.current;
     const m = (TERM_MEANING[cur.name] || '');
     document.getElementById('introLetterBody').innerHTML =
@@ -301,7 +301,7 @@ function drawYearCard(c){
 function renderMonth(){
   const mIdx = ((t.term.current ? 0 : 0), 0);
   // 이번 절기월 월건: monthPillar from todayInfo? 간단히 yearMonths + 현재 λ 기반은 saju에 있음 — termInfo 사용
-  import('/assets/js/saju.js?v=20261128a').then(S => {
+  import('/assets/js/saju.js?v=20261205a').then(S => {
     const mp = S.monthPillarIndex(t.y, t.mo, t.d, 12);
     const tg = tenGod(mine.dayStem, mp.stem);
     const [nm, line, fit] = MONTH_NAME[tg];
@@ -337,7 +337,7 @@ function renderReview(){
     return;
   }
   // 일진 오행별 평균 기분
-  import('/assets/js/saju.js?v=20261128a').then(S => {
+  import('/assets/js/saju.js?v=20261205a').then(S => {
     const byEl = [[],[],[],[],[]];
     for (const [k, v] of entries) {
       const [yy, mm, dd] = k.split('-').map(Number);
@@ -407,7 +407,7 @@ function renderTermLetter(sy){
   const meaning = TERM_MEANING[cur.name] || '';
   const sEl = seasonElOfTerm((Object.keys(TERM_MEANING).indexOf(cur.name) + 21) % 24 * 15); // fallback
   // 계절 오행: 현재 절기 황경으로
-  import('/assets/js/saju.js?v=20261128a').then(S => {
+  import('/assets/js/saju.js?v=20261205a').then(S => {
     const lonIdx = S.TERM_NAMES.indexOf(cur.name) * 15 % 360;
     const se = seasonElOfTerm(lonIdx);
     const myEl = STEM_EL[mine.dayStem];

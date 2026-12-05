@@ -27,7 +27,7 @@
 <!-- seo:ld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yeodeol.kr/#org","name":"여덟글자","url":"https://yeodeol.kr/","logo":"https://yeodeol.kr/assets/icons/icon-512.png"},{"@type":"WebApplication","name":"여덟글자 기록","url":"https://yeodeol.kr/record","description":"한 번 눌러 남기는 감정 날씨와, 그날의 일진이 건네는 질문으로 쓰는 세 줄 일기. 한 달이 쌓이면 감정 달력과 월말 편지로 돌아와요. 기록은 내 기기에만 저장돼요.","inLanguage":"ko-KR","applicationCategory":"LifestyleApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://yeodeol.kr/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"여덟글자","item":"https://yeodeol.kr/"},{"@type":"ListItem","position":2,"name":"감정 기록·세 줄 일기","item":"https://yeodeol.kr/record"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"기록은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"지금 쓰는 기기에만 저장돼요. 서버로 보내지 않아요. 기기를 바꿀 때는 ‘내 기록 백업’ 파일로 옮기세요."}},{"@type":"Question","name":"세 줄 일기 질문은 어떻게 정해져요?","acceptedAnswer":{"@type":"Answer","text":"오늘의 일진이 내 일간에게 어떤 십성인지에 따라 열 가지 결의 질문 가운데 하나를 골라요."}}]}]}</script>
 <!-- /seo:ld -->
-<link rel="stylesheet" href="/assets/css/style.css?v=20261128a">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261205a">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -142,9 +142,9 @@
 
 <script type="module">
 import { boot, store, getMoods, getNotes, earnedBadges, monthStats, toast,
-         exportAll, importAll, WEATHER, dateKey, STEMS } from '/assets/js/app.js?v=20261128a';
-import { NOTE_PROMPT, NOTE_PROMPT_DEFAULT } from '/assets/js/content.js?v=20261128a';
-import { dayPillarIndex, fmt } from '/assets/js/saju.js?v=20261128a';
+         exportAll, importAll, WEATHER, dateKey, STEMS } from '/assets/js/app.js?v=20261205a';
+import { NOTE_PROMPT, NOTE_PROMPT_DEFAULT } from '/assets/js/content.js?v=20261205a';
+import { dayPillarIndex, fmt } from '/assets/js/saju.js?v=20261205a';
 
 const ctx = boot('record');
 const { t, mine } = ctx;
